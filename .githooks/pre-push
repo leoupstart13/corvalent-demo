@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+#
+# pre-push: block Upstart13-proprietary paths from reaching non-Upstart13 remotes.
+#
+# Enforces AIDE-3. The source of truth for IP paths is .upstart13/ip-manifest.txt.
+# The ergonomic path for customer pushes is the `/push-to-customer` slash command.
+#
+# Git invokes this hook as: pre-push <remote-name> <remote-url>
+# with stdin lines: <local-ref> <local-sha> <remote-ref> <remote-sha>
+#
+# To override in an emergency: git push --no-verify   (discouraged; ask first)
+
+set -u
+
+remote_name="${1:-}"
+remote_url="${2:-}"
+
+repo_root="$(git rev-parse --show-toplevel 2>/dev/null)"
+if [ -z "$repo_root" ]; then
+    exit 0
+fi
+
+manifest="$repo_root/.upstart13/ip-manifest.txt"
+if [ ! -f "$manifest" ]; then
+    exit 0
+fi
+
+# Upstart13-owned remotes — IP is allowed to land here.
+# Matches both https and ssh URL forms.
+if echo "$remote_url" | grep -qE 'github\.com[:/](Upstart13-com|upstart13)/'; then
+    exit 0
+fi
+
+# Load manifest (strip comments and blanks).
+paths=()
+while IFS= read -r line || [ -n "$line" ]; do
+    line="${line%%#*}"
+    line="$(echo "$line" | awk '{$1=$1;print}')"
+    [ -n "$line" ] && paths+=("$line")
+done < "$manifest"
+
+if [ "${#paths[@]}" -eq 0 ]; then
+    exit 0
+fi
+
+ZERO="0000000000000000000000000000000000000000"
+leaked_paths=""
+leaked_refs=""
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    # Branch deletion — nothing to scan.
+    [ "$local_sha" = "$ZERO" ] && continue
+
+    for path in "${paths[@]}"; do
+        if git ls-tree -r --name-only "$local_sha" -- "$path" 2>/dev/null | grep -q .; then
+            leaked_paths="${leaked_paths}${path}
+"
+            leaked_refs="${leaked_refs}${local_ref}
+"
+        fi
+    done
+done
+
+if [ -n "$leaked_paths" ]; then
+    unique_paths="$(printf '%s' "$leaked_paths" | sort -u | sed '/^$/d')"
+    unique_refs="$(printf '%s' "$leaked_refs" | sort -u | sed '/^$/d')"
+
+    cat >&2 <<EOF
+
+========================================================================
+  Push BLOCKED — Upstart13 IP detected (AIDE-3 guardrail)
+
+  Remote:  $remote_name  ($remote_url)
+  Refs:
+$(echo "$unique_refs" | sed 's/^/    /')
+
+  IP paths present in the pushed tree:
+$(echo "$unique_paths" | sed 's/^/    - /')
+
+  To push to a customer remote safely, run in Claude Code:
+
+      /push-to-customer $remote_name [target-branch]
+
+  That creates a stripped "customer-export" branch and pushes it.
+  See docs/handoff-customer-branch.md for the full procedure.
+
+  Override (discouraged, ask first):  git push --no-verify
+========================================================================
+
+EOF
+    exit 1
+fi
+
+exit 0

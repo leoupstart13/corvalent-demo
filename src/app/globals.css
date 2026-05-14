@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Surfaces / text */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Brand / semantic */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+
+  /* Form control surfaces */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Fonts */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* Radius scale */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Corvalent Brand — Light Mode
+   Primary: #1A5FAD (Corvalent Blue)
+   Accent:  #E85A1C (Corvalent Orange)
+   Neutrals: Slate scale
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --radius: 0.25rem; /* 4px */
+
+  /* Corvalent Blue scale */
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #1A5FAD;
+  --blue-700: #124080;
+  --blue-800: #0e3366;
+  --blue-900: #0a254d;
+  --brand-blue: #1A5FAD;
+
+  /* Corvalent Orange scale */
+  --orange-400: #fb923c;
+  --orange-500: #f97316;
+  --orange-600: #E85A1C;
+  --orange-700: #C04210;
+  --brand-orange: #E85A1C;
+
+  /* Neutral — Slate scale */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  /* Surfaces */
+  --background: #f8fafc;
+  --foreground: var(--slate-900);
+
+  /* Card */
+  --card: #ffffff;
+  --card-foreground: var(--slate-900);
+
+  /* Popover */
+  --popover: #ffffff;
+  --popover-foreground: var(--slate-900);
+
+  /* Primary — Corvalent Blue */
+  --primary: var(--brand-blue);
+  --primary-foreground: #ffffff;
+
+  /* Secondary — subtle slate surface */
+  --secondary: var(--slate-100);
+  --secondary-foreground: var(--slate-900);
+
+  /* Muted */
+  --muted: var(--slate-100);
+  --muted-foreground: var(--slate-500);
+
+  /* Accent — Corvalent Orange */
+  --accent: var(--brand-orange);
+  --accent-foreground: #ffffff;
+
+  /* Semantic */
+  --success: #16a34a;
+  --success-foreground: #ffffff;
+  --success-soft: #f0fdf4;
+  --success-soft-foreground: #16a34a;
+
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
+  --warning-soft: #fefce8;
+  --warning-soft-foreground: #d97706;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #fef2f2;
+  --destructive-soft-foreground: #dc2626;
+
+  --info: var(--brand-blue);
+  --info-foreground: #ffffff;
+  --info-soft: var(--blue-50);
+  --info-soft-foreground: var(--brand-blue);
+
+  /* Border / Input */
+  --border: var(--slate-200);
+  --input: var(--slate-200);
+
+  /* Focus ring — Corvalent Blue */
+  --ring: var(--brand-blue);
+
+  /* Chart palette */
+  --chart-1: var(--brand-blue);
+  --chart-2: var(--blue-400);
+  --chart-3: var(--brand-orange);
+  --chart-4: var(--slate-400);
+  --chart-5: #16a34a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv11", "ss01";
+  }
+}
+
+@utility container {
+  max-width: 1280px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}

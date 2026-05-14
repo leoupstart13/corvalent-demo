@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const p=require\\('./package.json'\\); console.log\\(JSON.stringify\\({deps:p.dependencies,dev:p.devDependencies,scripts:p.scripts},null,2\\)\\)\")",
+      "Bash(git checkout *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(node *)",
+      "Bash(npx prisma *)",
+      "Bash(npm run *)",
+      "Bash(npx tsc *)",
+      "Bash(DATABASE_URL=\"postgresql://placeholder:placeholder@localhost:5432/placeholder\" npx prisma *)",
+      "Bash(DATABASE_URL=\"postgresql://placeholder:placeholder@localhost:5432/placeholder\" npx tsc --noEmit)",
+      "Bash(Get-Content \"C:\\\\Users\\\\leo\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-leo-workspace-u13-ai-foundation\\\\3e954afc-bdf0-409f-9c9a-7c90872fd1a6\\\\tasks\\\\b4trtwunz.output\" -Wait)",
+      "Bash(Select-String -Pattern \"Ready|Error|error|localhost|✓|✗|warn\")",
+      "mcp__claude_ai_Atlassian__getConfluencePage",
+      "WebFetch(domain:corvalent.com)",
+      "WebFetch(domain:corgrid.io)",
+      "Bash(curl -L -o \"C:\\\\Users\\\\leo\\\\workspace\\\\u13-ai-foundation\\\\public\\\\client-logo.png\" \"https://corvalent.com/wp-content/uploads/2021/03/corvalent-logo_color.png\")",
+      "Bash(npm install *)",
+      "Bash(npx shadcn@latest add scroll-area progress tooltip select --yes)"
+    ]
+  }
+}

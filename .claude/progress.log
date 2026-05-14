@@ -1,0 +1,32 @@
+# Progress Log
+# Format: [YYYY-MM-DD HH:MM] STATUS type(scope): description — outcome
+# STATUS: completed, failed, blocked, discovered
+# This file is append-only. Never edit or truncate existing entries.
+#
+# Examples:
+# [2026-02-20 10:30] completed feat(auth): add google oauth provider — 3 files changed
+# [2026-02-20 11:15] failed fix(stripe): webhook signature — missing env var, see fixes/stripe.md
+# [2026-02-20 11:20] discovered gotcha(supabase): server client imported in browser — added to fixes/supabase.md
+# [2026-02-20 11:45] completed fix(ui): replace hardcoded colors with CSS variable tokens — 2 files changed
+[2026-02-20 00:00] completed chore(claude): adapt .claude directory for u13-ai-foundation stack (Next.js/Supabase/NextAuth/Stripe/shadcn/ui) — reset fix entries, commands, settings, and progress log from arelis project
+[2026-02-20 17:37] completed feat(ui): audit & improve all pages — auth layout dark panel, pricing page, settings page, mobile nav, billing page header, design system 06-navigation updated
+[2026-02-20 18:00] completed fix(ui): Tailwind v4 container centering — replaced @utility with un-layered CSS; docs/design-system/01-foundations.md + .claude/fixes/ui.md updated
+[2026-02-20 18:15] completed chore(fixes): periodic review — UI escalated to 5 entries; added import/no-default-export + no-restricted-syntax ESLint rules; 4 entries now structurally prevented
+[2026-02-20 20:58] completed feat(projects): full Projects CRUD feature — migration, types, validations, API routes (GET/POST/PATCH/DELETE), CreateProjectDialog, ProjectsTable, ProjectSettings, list page, detail page — 0 lint errors, 0 type errors
+[2026-03-09 00:00] completed refactor(database): migrate from Supabase to Prisma — replaced all Supabase SDK usage, auth, queries, env vars, and docs with Prisma ORM v7 + PostgreSQL
+[2026-03-09 19:46] completed chore(db): add Docker Compose for local PostgreSQL — docker-compose.yml with persistent volume, fixed prisma.config.ts to load .env.local, updated README and CLAUDE.md, pushed to main + develop
+[2026-03-11 17:12] completed docs(proposals): create AI-driven development technical specification — comprehensive 13-section spec covering Track A (TS/Next.js), Track B (Python), CLAUDE.md orchestration, Ollama local AI, git workflow, local dev environment
+[2026-04-06 19:45] completed feat(security): add security review system — created security-check.sh hook, /security-review command, /ship gate, CLAUDE.md + AGENTS.md security sections
+[2026-04-06 19:55] completed security(review): security review on develop — PASS (0 critical, 0 high code findings, 13 high transitive dep vulns)
+[2026-04-24 14:30] completed feat(design-system): add YAML token manifest to 01-foundations.md — authoritative source for linter, matches globals.css
+[2026-04-24 14:31] completed feat(tooling): add scripts/design-system-lint.ts + `npm run ds:lint` — broken-ref / orphaned-tokens / contrast-ratio checks
+[2026-04-24 14:32] discovered feat(design-system): 2 WCAG AA contrast failures on muted-foreground/muted pair (light 4.12:1, dark 3.67:1) — surfaced by new lint script
+[2026-04-24 14:33] discovered docs(design-system): prose in 01-foundations.md still describes old AIDE healthcare palette (blue/teal, 8-chart, success/warning/info) — diverged from current Upstart13 editorial palette in globals.css
+[2026-04-24 14:34] completed chore(jira): created AIDE-4 tracking DESIGN.md leverage work
+[2026-04-24 14:48] completed docs(design-system): add Do/Don't sections to 02-components, 03-forms, 04-dialogs, 05-data-display, 06-navigation, 07-feedback, 08-page-layouts — closes AIDE-4 outstanding
+[2026-04-24 15:05] completed fix(design-system): bump --muted-foreground to oklch(0.44) light / oklch(0.6) dark — resolves WCAG AA failure on bg/card/muted
+[2026-04-24 15:06] discovered docs(design-system): prose in 01-foundations.md already aligned with globals.css (earlier drift assessment was stale) — no prose cleanup needed
+[2026-04-24 20:31] completed feat(ip-protection): AIDE-3 — added IP manifest, /push-to-customer command, pre-push hook, handoff doc
+[2026-04-27 17:13] completed feat(design-system): AIDE-1 — adopt Smithers DS (violet primary, Inter, semantic tokens) — tokens, components, docs aligned to Figma
+[2026-05-12 09:00] completed refactor(stack): removed Stripe + SendGrid from Next.js 16 / TypeScript stack — deleted 8 files, updated 10, prisma schema stripped of stripe fields, lint clean, tsc clean, 8 commits on refactor/stack-transformation-20260512-0900
+[2026-05-13 12:11] completed feat(poc): built Corvalent — Field Intelligence Dashboard for corvalent.com — no auth, 2 routes (/  /corvalent-demo)

@@ -1,0 +1,28 @@
+# Upstart13 IP manifest — paths that MUST NOT leak to customer remotes.
+#
+# Read by:
+#   - .githooks/pre-push              (blocks pushes to non-Upstart13 remotes)
+#   - .claude/commands/push-to-customer.md  (strips these paths on customer-export)
+#
+# Format: one path per line. Lines starting with `#` and blank lines are ignored.
+# Paths may be files or directories. Directories are stripped recursively.
+#
+# When you add a new IP path to this repo, add it here.
+# When something should be shareable with customers, do NOT list it here.
+
+# Claude Code tooling — hooks, slash commands, internal knowledge base, settings.
+.claude
+
+# Project-level engineering guidelines (Upstart13-authored, Upstart13-only).
+CLAUDE.md
+AGENTS.md
+
+# Design system and internal architecture docs.
+docs/design-system
+docs/system-design.md
+docs/proposals
+
+# AIDE-3 IP-protection infrastructure itself — internal process, not for customers.
+.upstart13
+.githooks
+docs/handoff-customer-branch.md
